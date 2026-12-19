@@ -1,12 +1,20 @@
-# Virtualenv
-.env/*
-.venv/*
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
 
-# Compiled python modules.
-*__pycache__*
-*.pyc
+# Test and coverage output
+.coverage
+.coverage.*
+htmlcov/
 
-dist
-eday.egg-info/
-build/*
-dist/*
+# Environments
+.env/
+.venv/
+venv/
+
+# Packaging output
+build/
+dist/
+*.egg-info/

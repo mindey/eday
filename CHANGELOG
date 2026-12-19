@@ -1,38 +1,26 @@
 # Change Log
 
-All notable changes to this project will be documented in this file.
-
 ## [Unreleased]
 
+### Changed
+- Keep `eday` as a real package module while preserving `eday(...)` callability.
+- Interpret naïve datetimes and ISO strings as UTC on every host.
+- Replace platform timestamp conversion with timezone-aware arithmetic.
+- Add `python -m eday` and the `eday` console command.
+- Add explicit module-level conversion functions and expose `Eday`.
+- Modernize packaging with `pyproject.toml`, CI, Ruff, and pytest.
+
+### Fixed
+- `python -m eday` no longer fails because the package lost `__path__`.
+- Decimal-time formatting now handles negative sub-day and scientific-notation values.
+- Fractional seconds in extended-year ISO strings are scaled correctly.
+- Reverse addition and subtraction preserve the `Eday` type.
+
+## [1.1.1] - 2024-10-14
+- Accept values convertible to float.
+
+## [1.1.0] - 2024-10-04
+- Add decimal-day `format()` output.
+
 ## [1.0.0] - 2024-02-17
-### Added
-- Initial release of the package
-
-## [1.0.1] - 2024-02-17
-- [fix] Dates below 1970-01-02 fails to compute .timestamp() in Windows (win32) systems.
-- [fix] Fails installing python-dateutil in Python2.
-- [cleanup] remove eday/__init__.py.bak
-
-## [1.0.2] - 2024-02-20
-- [add] Ability to call eday as function (import eday; eday(<param>))
-- [add] The Eday class, inheriting from float, to be able to do math with big dates.
-- [add] _time_interval to render time intervals in commonly used units.
-
-## [1.0.3] - 2024-02-21
-- [remove] _time_interval to render time intervals in commonly used units.
-- [add] prepending dates with 'N' allows to get days from year 0001-01-01 as zero.
-- [remove] python-dateutil for Python3.
-
-## [1.0.4] - 2024-02-23
-- [add] Allow instantiating times +HH:MM:SS.ss+, even when HH>24, MM>60, SS>60.
-  (useful for time interval computations between times specified beyond midnight.)
-
-## [1.0.5] - 2024-02-24
-- [remove] sys.version_info, Python2 conditionals.
-- [add] typing, Python3.
-
-## [1.0.6] - 2024-02-24
-- [misc] Make eday.now() to return Eday object instead of float.
-
-## [1.0.7] - 2024-02-24
-- [add] Make unrestricted numbers of hours,minutes,seconds eday('HH+:mm+:ss+')
+- Initial release.
