@@ -52,7 +52,9 @@ def _datetime_to_days(value: dt.datetime) -> float:
     fraction = (delta.seconds + delta.microseconds / 1_000_000.0) / SECONDS_IN_DAY
     result = float(delta.days) + fraction
     upper_day = float(delta.days + 1)
-    if fraction < 1.0 and result >= upper_day:
+    # A datetime's sub-day component is strictly below one day. On runtimes
+    # where the final microsecond rounds upward, preserve that invariant.
+    if result >= upper_day:
         return math.nextafter(upper_day, -math.inf)
     return result
 
@@ -129,8 +131,10 @@ def _parse_date_text(value: str) -> float:
     if interval is not None:
         return interval
 
+    # Python 3.10 and earlier do not accept the ISO ``Z`` suffix here.
+    iso_text = text[:-1] + "+00:00" if text.endswith("Z") else text
     try:
-        parsed = dt.datetime.fromisoformat(text)
+        parsed = dt.datetime.fromisoformat(iso_text)
     except ValueError:
         parsed = None
 

@@ -101,7 +101,9 @@ def test_repr_and_decimal_time_formatting() -> None:
 
 def test_datetime_boundaries() -> None:
     assert eday(eday.MIN_DATETIME).to_date() == dt.datetime.min.replace(tzinfo=dt.timezone.utc)
-    assert eday("9999-12-31T23:59:59.999999Z").to_date().year == 9999
+    final_datetime = eday("9999-12-31T23:59:59.999999Z").to_date()
+    assert final_datetime.year == 9999
+    assert final_datetime < dt.datetime.max.replace(tzinfo=dt.timezone.utc)
     with pytest.raises(ValueError):
         eday("10000-01-01").to_date()
 

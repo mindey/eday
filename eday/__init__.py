@@ -26,7 +26,7 @@ from .core import (
     Eday,
 )
 
-__version__ = "1.2.0.dev0"
+__version__ = "1.2.0"
 
 
 def now() -> Eday:
